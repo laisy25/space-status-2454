@@ -7,9 +7,14 @@
 [口径 A] 纯内存计算，数据集 500 单元 / 3000 工位
          计数 {"total_stations": 3000, "leased": 2197, "leased_covering": 2027, "leased_upcoming": 170, "expiring_30d": 164, "reserved": 280, "vacant": 415, "unavailable": 108, "rentable_total": 2892}
          出租率 70.1% (2027/2892)，合约率 76.0% (2197/2892)
-         30 次：p50=25.27ms  p95=27.28ms  max=29.57ms  min=23.81ms
-         预算 300ms → 通过（验收 4 判据），余量 11.87×
+         30 次：p50=24.09ms  p95=27.36ms  max=30.0ms  min=22.9ms
+         预算 300ms → 通过（验收 4 判据），余量 12.45×
 
 [口径 B] PostgreSQL 16.9 取数 + 计算（同一快照，含 4 条 SELECT）
-         10 次：p50=33.16ms  p95=37.88ms  max=44.47ms  min=31.27ms
-         预算 300ms → 通过（参考值），余量 9.05×
+         10 次：p50=30.07ms  p95=34.52ms  max=36.77ms  min=26.43ms
+         预算 300ms → 通过（参考值），余量 9.98×
+
+摘要
+  口径 A（验收 4 采用，纯计算）：p50=24.09ms  p95=27.36ms  max=30.0ms  预算 300ms
+  口径 B（参考，端到端）：p50=30.07ms  p95=34.52ms  max=36.77ms  预算 300ms
+  验收 4 的判定口径是 A（单次 compute_space_status，不含取数）；B 仅作对接真实库后的参考。

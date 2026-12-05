@@ -116,6 +116,16 @@ def report(blocks: list[dict]) -> str:
             f"         预算 {block['budget_ms']:.0f}ms → {verdict}{note}"
             f"，余量 {block['headroom_x']}×"
         )
+
+    lines.append("")
+    lines.append("摘要")
+    for block in blocks:
+        tag = "A（验收 4 采用，纯计算）" if block["mode"] == "in_memory" else "B（参考，端到端）"
+        lines.append(
+            f"  口径 {tag}：p50={block['p50_ms']}ms  p95={block['p95_ms']}ms  "
+            f"max={block['max_ms']}ms  预算 {block['budget_ms']:.0f}ms"
+        )
+    lines.append("  验收 4 的判定口径是 A（单次 compute_space_status，不含取数）；B 仅作对接真实库后的参考。")
     return "\n".join(lines)
 
 

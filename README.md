@@ -149,8 +149,8 @@ GET /api/v1/sites/{site_id}/space-status?at_date=2026-03-01&include_stations=fal
 
 | 口径 | 场景 | p50 | p95 | max | 预算 |
 | --- | --- | --- | --- | --- | --- |
-| A（验收判据） | 纯内存计算，30 次 | 25.3ms | 27.3ms | 29.6ms | 300ms |
-| B（参考值） | PostgreSQL 16.9 取数 + 计算，10 次 | 33.2ms | 37.9ms | 44.5ms | 300ms |
+| A（验收判据） | 纯内存计算，30 次 | 24.1ms | 27.4ms | 30.0ms | 300ms |
+| B（参考值） | PostgreSQL 16.9 取数 + 计算，10 次 | 30.1ms | 34.5ms | 36.8ms | 300ms |
 
 详见 `evidence/perf.txt`（由 `python scripts/bench.py --pg` 生成，两段分别标注口径）。
 
