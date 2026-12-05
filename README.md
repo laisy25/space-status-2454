@@ -9,11 +9,34 @@
 | 交付物 | 位置 |
 | --- | --- |
 | 房态计算服务代码 | `space_status/`（domain / compute / models / repository / api / schemas / synth） |
-| 单元测试（含边界日期） | `tests/`，94 条 |
+| 单元测试（含边界日期） | `tests/`，100 条 |
 | 口径说明文档 | `docs/metrics.md` |
 | 性能测试结果 | `evidence/perf.txt`、`tests/test_perf.py` |
 | README | 本文件 |
 | 运行证据 | `evidence/`：pytest 全文与 JUnit、HTTP 转录、PG 版本与行数、DDL、环境版本 |
+
+### 文件索引
+
+| 文件 | 内容 |
+| --- | --- |
+| `space_status/domain.py` | 不可变领域对象，计算层的唯一输入 |
+| `space_status/compute.py` | 四态判定、到期窗口、续约豁免、比率与分组聚合 |
+| `space_status/schemas.py` | pydantic 响应模型，即 HTTP 契约 |
+| `space_status/models.py` | 四张业务表（审计列、软删除、复合索引、CHECK 约束） |
+| `space_status/repository.py` | SQL / 每请求 Session / 内存三种取数实现 |
+| `space_status/api.py` | `GET /api/v1/sites/{site_id}/space-status` |
+| `space_status/synth.py` | 500 单元 / 3000 工位确定性数据集 |
+| `docs/metrics.md` | 口径说明（验收对账依据） |
+| `evidence/tests.txt` | `python -m pytest` 全文与末行汇总 |
+| `evidence/junit.xml` | 逐用例结果 |
+| `evidence/perf.txt` | 口径 A（纯计算）与口径 B（端到端）分列的性能报告 |
+| `evidence/http-transcript.txt` | 真实 uvicorn 的 5 个请求/响应（200×3、422、404） |
+| `evidence/pg-version.txt` | PostgreSQL 16.9 版本、表与索引、行数 |
+| `evidence/schema.sql` | 由模型导出的 PostgreSQL DDL |
+| `evidence/environment.txt` | Python 与依赖版本 |
+
+一键复跑（含重生成全部证据）：`python scripts/collect_evidence.py --pg`。
+
 
 ## 目录结构
 
@@ -121,22 +144,23 @@ GET /api/v1/sites/{site_id}/space-status?at_date=2026-03-01&include_stations=fal
 
 ## 性能
 
-500 单元 / 3000 工位（`space_status/synth.py`，seed=2454）：
+500 单元 / 3000 工位（`space_status/synth.py`，seed=2454）。**验收 4 的判据是口径 A（纯计算，不含取数）**；
+口径 B 是对接真实库后的端到端参考值，列在这里是为了不让两个数字混淆：
 
-| 场景 | p50 | p95 | max | 预算 |
-| --- | --- | --- | --- | --- |
-| 纯内存计算（30 次） | 24.6ms | 27.8ms | 32.0ms | 300ms |
-| 真实 PostgreSQL 16.9 取数 + 计算（10 次） | 29.7ms | 32.6ms | 42.4ms | 300ms |
+| 口径 | 场景 | p50 | p95 | max | 预算 |
+| --- | --- | --- | --- | --- | --- |
+| A（验收判据） | 纯内存计算，30 次 | 25.3ms | 27.3ms | 29.6ms | 300ms |
+| B（参考值） | PostgreSQL 16.9 取数 + 计算，10 次 | 33.2ms | 37.9ms | 44.5ms | 300ms |
 
-详见 `evidence/perf.txt`（由 `python scripts/bench.py --pg` 生成）。
+详见 `evidence/perf.txt`（由 `python scripts/bench.py --pg` 生成，两段分别标注口径）。
 
 ## 测试
 
-94 条用例，全部通过（`evidence/tests.txt`：`94 passed in 5.83s`）。分组：
+100 条用例，全部通过（`evidence/tests.txt`）。分组：
 
 | 文件 | 覆盖 |
 | --- | --- |
-| `test_lease_priority.py` | 四种状态的优先级、闭区间、重叠租约、单元级租约、不可租 |
+| `test_lease_priority.py` | 四态优先级阶梯（参数化逐级锁定）、闭区间、重叠租约、单元级租约、不可租 |
 | `test_expiring_30d.py` | 30/31 天边界、续约豁免（含单元级、同日递接、已终止续约） |
 | `test_rates.py` | 预留不进分子、待起租进合约率、不可租出分母、1 位小数、分母为 0 |
 | `test_units_groups.py` | 整间出租取工位状态、mixed 告警、楼层 × 产品类型分组可加 |

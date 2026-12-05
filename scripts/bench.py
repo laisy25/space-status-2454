@@ -82,29 +82,39 @@ def bench_pg(url: str, rounds: int = 10) -> dict:
 
 
 def report(blocks: list[dict]) -> str:
-    lines = ["房态计算性能报告", "=" * 62]
+    lines = [
+        "房态计算性能报告",
+        "=" * 62,
+        "口径 A = 纯计算（验收 4 的判据：单次 compute_space_status，不含取数）",
+        "口径 B = 端到端（4 条 SELECT + 计算，仅供参考，不是验收 4 的口径）",
+        "",
+    ]
     for block in blocks:
         lines.append("")
         if block["mode"] == "in_memory":
-            lines.append(f"[内存] 数据集 {block['shape']['units']} 单元 / {block['shape']['stations']} 工位")
+            lines.append(f"[口径 A] 纯内存计算，数据集 {block['shape']['units']} 单元 / {block['shape']['stations']} 工位")
             lines.append(
-                f"       计数 {json.dumps(block['counts'], ensure_ascii=False)}"
+                f"         计数 {json.dumps(block['counts'], ensure_ascii=False)}"
             )
             lines.append(
-                f"       出租率 {block['occupancy']['rate_pct']}% "
+                f"         出租率 {block['occupancy']['rate_pct']}% "
                 f"({block['occupancy']['numerator']}/{block['occupancy']['denominator']})，"
                 f"合约率 {block['contracted']['rate_pct']}% "
                 f"({block['contracted']['numerator']}/{block['contracted']['denominator']})"
             )
         else:
-            lines.append(f"[PostgreSQL] 取数 + 计算，服务端 {block.get('server_version')}")
+            lines.append(
+                f"[口径 B] PostgreSQL {block.get('server_version')} 取数 + 计算（同一快照，含 4 条 SELECT）"
+            )
         lines.append(
-            f"       {block['rounds']} 次：p50={block['p50_ms']}ms  p95={block['p95_ms']}ms  "
+            f"         {block['rounds']} 次：p50={block['p50_ms']}ms  p95={block['p95_ms']}ms  "
             f"max={block['max_ms']}ms  min={block['min_ms']}ms"
         )
+        verdict = "通过" if block["p95_ms"] < block["budget_ms"] else "未通过"
+        note = "（验收 4 判据）" if block["mode"] == "in_memory" else "（参考值）"
         lines.append(
-            f"       预算 {block['budget_ms']:.0f}ms → {'通过' if block['p95_ms'] < block['budget_ms'] else '未通过'}"
-            f"（余量 {block['headroom_x']}×）"
+            f"         预算 {block['budget_ms']:.0f}ms → {verdict}{note}"
+            f"，余量 {block['headroom_x']}×"
         )
     return "\n".join(lines)
 

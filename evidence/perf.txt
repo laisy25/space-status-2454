@@ -1,12 +1,15 @@
 房态计算性能报告
 ==============================================================
+口径 A = 纯计算（验收 4 的判据：单次 compute_space_status，不含取数）
+口径 B = 端到端（4 条 SELECT + 计算，仅供参考，不是验收 4 的口径）
 
-[内存] 数据集 500 单元 / 3000 工位
-       计数 {"total_stations": 3000, "leased": 2197, "leased_covering": 2027, "leased_upcoming": 170, "expiring_30d": 164, "reserved": 280, "vacant": 415, "unavailable": 108, "rentable_total": 2892}
-       出租率 70.1% (2027/2892)，合约率 76.0% (2197/2892)
-       30 次：p50=23.42ms  p95=26.12ms  max=27.19ms  min=22.84ms
-       预算 300ms → 通过（余量 12.81×）
 
-[PostgreSQL] 取数 + 计算，服务端 16.9
-       10 次：p50=33.55ms  p95=40.13ms  max=40.36ms  min=30.23ms
-       预算 300ms → 通过（余量 8.94×）
+[口径 A] 纯内存计算，数据集 500 单元 / 3000 工位
+         计数 {"total_stations": 3000, "leased": 2197, "leased_covering": 2027, "leased_upcoming": 170, "expiring_30d": 164, "reserved": 280, "vacant": 415, "unavailable": 108, "rentable_total": 2892}
+         出租率 70.1% (2027/2892)，合约率 76.0% (2197/2892)
+         30 次：p50=25.27ms  p95=27.28ms  max=29.57ms  min=23.81ms
+         预算 300ms → 通过（验收 4 判据），余量 11.87×
+
+[口径 B] PostgreSQL 16.9 取数 + 计算（同一快照，含 4 条 SELECT）
+         10 次：p50=33.16ms  p95=37.88ms  max=44.47ms  min=31.27ms
+         预算 300ms → 通过（参考值），余量 9.05×

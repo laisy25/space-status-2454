@@ -1,5 +1,5 @@
 # pytest 全文（python -m pytest，未加 -q）
-# 生成时间 2026-12-05T18:30:52+00:00
+# 生成时间 2026-12-05T18:35:23+00:00
 # 退出码 0
 
 ============================= test session starts =============================
@@ -9,17 +9,17 @@ configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.15.1, hypothesis-6.170.28, asyncio-1.5.0, cov-7.1.0, rerunfailures-16.7, xdist-3.8.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 94 items
+collected 100 items
 
 tests\test_api.py ........                                               [  8%]
-tests\test_errors.py ..............                                      [ 23%]
-tests\test_expiring_30d.py ................                              [ 40%]
-tests\test_lease_priority.py ..................                          [ 59%]
+tests\test_errors.py ..............                                      [ 22%]
+tests\test_expiring_30d.py ................                              [ 38%]
+tests\test_lease_priority.py ........................                    [ 62%]
 tests\test_perf.py .
-[perf] 3000 工位 × 25 次：p50=23.5ms p95=36.3ms max=43.9ms（预算 300ms，余量 8.3×）
-...                                                  [ 63%]
-tests\test_rates.py .................                                    [ 81%]
-tests\test_repository_pg.py ......                                       [ 88%]
+[perf] 3000 工位 × 25 次：p50=24.0ms p95=38.0ms max=43.1ms（预算 300ms，余量 7.9×）
+...                                                  [ 66%]
+tests\test_rates.py .................                                    [ 83%]
+tests\test_repository_pg.py ......                                       [ 89%]
 tests\test_units_groups.py ...........                                   [100%]
 
 ============================== warnings summary ===============================
@@ -33,7 +33,7 @@ tests\test_units_groups.py ...........                                   [100%]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 - generated xml file: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2454\evidence\junit.xml -
-======================= 94 passed, 2 warnings in 5.23s ========================
+======================= 100 passed, 2 warnings in 5.54s =======================
 C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import timedelta
 
+import pytest
+
 from space_status import StationStatus, UnitKind
 
 from conftest import AT_DATE, by_code
@@ -211,3 +213,52 @@ def test_multiple_stations_get_independent_states(site):
     assert by_code(result, b.code).upcoming is True
     assert by_code(result, c.code).status is StationStatus.RESERVED
     assert by_code(result, d.code).status is StationStatus.VACANT
+
+
+@pytest.mark.parametrize(
+    ("covering", "upcoming", "reserved", "expected_status", "expected_upcoming"),
+    [
+        (True, True, True, StationStatus.LEASED, False),   # ① 压过 ②：当天已租，不再标待起租
+        (True, False, True, StationStatus.LEASED, False),  # ① 压过 ③
+        (False, True, True, StationStatus.LEASED, True),   # ② 压过 ③
+        (False, False, True, StationStatus.RESERVED, False),  # ③ 压过 ④
+        (False, False, False, StationStatus.VACANT, False),   # ④ 兜底
+    ],
+)
+def test_priority_ladder_is_locked(site, covering, upcoming, reserved, expected_status, expected_upcoming):
+    """四态优先级逐级锁定：任意组合下只有最高优先级生效。"""
+    station = site.area(1)[0]
+    if covering:
+        site.leasing(station)
+    if upcoming:
+        site.lease(AT_DATE + timedelta(days=3), AT_DATE + timedelta(days=180), station=station)
+    if reserved:
+        site.reservation(station=station)
+
+    result = site.compute()
+    state = by_code(result, station.code)
+
+    assert state.status is expected_status
+    assert state.upcoming is expected_upcoming
+    # 每个工位只进一个桶
+    assert (
+        result.counts.leased + result.counts.reserved + result.counts.vacant
+        == result.counts.rentable_total
+        == 1
+    )
+
+
+def test_reserved_and_upcoming_on_same_station_only_upcoming_counts(site):
+    """reserved 与 upcoming 同时命中：预留不计数，也不进任何比率分子。"""
+    station = site.area(1)[0]
+    site.lease(AT_DATE + timedelta(days=2), AT_DATE + timedelta(days=200), station=station)
+    site.reservation(station=station)
+
+    result = site.compute()
+
+    assert result.counts.reserved == 0
+    assert result.counts.leased_upcoming == 1
+    assert result.occupancy.numerator == 0
+    assert result.contracted.numerator == 1
+    assert result.occupancy.denominator == result.contracted.denominator == 1
+
