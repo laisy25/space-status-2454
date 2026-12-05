@@ -1,0 +1,38 @@
+PostgreSQL 16.9, compiled by Visual C++ build 1943, 64-bit
+
+servers:
+  server_version = 16.9
+
+tables:
+  - space_lease
+  - space_reservation
+  - space_station
+  - space_unit
+
+indexes:
+  - space_lease.ix_space_lease_org_id
+  - space_lease.ix_space_lease_site_id
+  - space_lease.ix_space_lease_station_range
+  - space_lease.ix_space_lease_unit_range
+  - space_lease.space_lease_pkey
+  - space_reservation.ix_space_reservation_org_id
+  - space_reservation.ix_space_reservation_site_id
+  - space_reservation.ix_space_reservation_station
+  - space_reservation.ix_space_reservation_unit
+  - space_reservation.space_reservation_pkey
+  - space_station.ix_space_station_org_id
+  - space_station.ix_space_station_site_code
+  - space_station.ix_space_station_site_id
+  - space_station.ix_space_station_unit
+  - space_station.space_station_pkey
+  - space_unit.ix_space_unit_org_id
+  - space_unit.ix_space_unit_site_code
+  - space_unit.ix_space_unit_site_floor
+  - space_unit.ix_space_unit_site_id
+  - space_unit.space_unit_pkey
+
+row counts (示意数据集不在此库，见 tests):
+  space_unit = 500
+  space_station = 3000
+  space_lease = 1918
+  space_reservation = 220

@@ -1,0 +1,405 @@
+# 真实 HTTP 转录：uvicorn + 合成数据集（500 单元 / 3000 工位）
+# 生成时间 2026-12-05T18:30:03+00:00
+# 站点 7b38656b-5465-5fae-98a3-a8cf3a196046
+
+GET /api/v1/healthz
+→ HTTP 200
+{
+  "status": "ok"
+}
+
+GET /api/v1/sites/7b38656b-5465-5fae-98a3-a8cf3a196046/space-status?at_date=2026-03-01
+→ HTTP 200
+{
+  "site_id": "7b38656b-5465-5fae-98a3-a8cf3a196046",
+  "at_date": "2026-03-01",
+  "computed_at": "2026-12-05T18:30:02.937832Z",
+  "duration_ms": 39.669,
+  "counts": {
+    "total_stations": 3000,
+    "leased": 2197,
+    "leased_covering": 2027,
+    "leased_upcoming": 170,
+    "expiring_30d": 164,
+    "reserved": 280,
+    "vacant": 415,
+    "unavailable": 108,
+    "rentable_total": 2892
+  },
+  "occupancy": {
+    "numerator": 2027,
+    "denominator": 2892,
+    "rate_pct": 70.1
+  },
+  "contracted": {
+    "numerator": 2197,
+    "denominator": 2892,
+    "rate_pct": 76.0
+  },
+  "unit_counts": {
+    "total_units": 500,
+    "whole_unit_total": 450,
+    "workstation_area_units": 50,
+    "leased": 319,
+    "expiring_30d": 22,
+    "upcoming": 24,
+    "reserved": 49,
+    "vacant": 35,
+    "unavailable": 47
+  },
+  "station_groups": [
+    {
+      "floor": "F1",
+      "product_type": "flex",
+      "counts": {
+        "total_stations": 34,
+        "leased": 28,
+        "leased_covering": 25,
+        "leased_upcoming": 3,
+        "expiring_30d": 2,
+        "reserved": 4,
+        "vacant": 0,
+        "unavailable": 2,
+        "rentable_total": 32
+      },
+      "occupancy": {
+        "numerator": 25,
+        "denominator": 32,
+        "rate_pct": 78.1
+      },
+      "contracted": {
+        "numerator": 28,
+        "denominator": 32,
+        "rate_pct": 87.5
+      }
+    },
+    {
+      "floor": "F1",
+      "product_type": "premium",
+      "counts": {
+        "total_stations": 18,
+        "leased": 11,
+        "leased_covering": 9,
+        "leased_upcoming": 2,
+        "expiring_30d": 2,
+        "reserved": 3,
+        "vacant": 0,
+        "unavailable": 4,
+        "rentable_total": 14
+      },
+      "occupancy": {
+        "numerator": 9,
+        "denominator": 14,
+        "rate_pct": 64.3
+      },
+      "contracted": {
+        "numerator": 11,
+        "denominator": 14,
+        "rate_pct": 78.6
+      }
+    },
+    {
+      "floor": "F1",
+      "product_type": "standard",
+      "counts": {
+        "total_stations": 193,
+        "leased": 153,
+        "leased_covering": 144,
+        "leased_upcoming": 9,
+        "expiring_30d": 20,
+        "reserved": 15,
+        "vacant": 23,
+        "unavailable": 2,
+        "rentable_total": 191
+      },
+      "occupancy": {
+        "numerator": 144,
+        "denominator": 191,
+        "rate_pct": 75.4
+      },
+      "contracted": {
+        "numerator": 153,
+        "denominator": 191,
+        "rate_pct": 80.1
+      }
+    },
+    {
+      "floor": "F10",
+      "product_type": "flex",
+      "counts": {
+        "total_stations": 22,
+        "leased": 17,
+        "leased_covering": 17,
+        "leased_upcoming": 0,
+        "expiring_30d": 2,
+        "reserved": 2,
+        "vacant": 0,
+        "unavailable": 3,
+        "rentable_total": 19
+      },
+      "occupancy": {
+        "numerator": 17,
+        "denominator": 19,
+        "rate_pct": 89.5
+      },
+      "contracted": {
+        "numerator": 17,
+        "denominator": 19,
+        "rate_pct": 89.5
+      }
+    },
+    {
+      "floor": "F10",
+      "product_type": "premium",
+      "counts": {
+        "total_stations": 139,
+        "leased": 97,
+        "leased_covering": 89,
+        "leased_upcoming": 8,
+        "expiring_30d": 6,
+        "reserved": 21,
+        "vacant": 21,
+        "unavailable": 0,
+        "rentable_total": 139
+      },
+      "occupancy": {
+        "numerator": 89,
+        "denominator": 139,
+        "rate_pct": 64.0
+      },
+      "contracted": {
+        "numerator": 97,
+        "denominator": 139,
+        "rate_pct": 69.8
+      }
+    },
+    {
+      "floor": "F10",
+      "product_type": "standard",
+      "counts": {
+        "total_stations": 146,
+        "leased": 103,
+        "leased_covering": 97,
+        "leased_upcoming": 6,
+        "expiring_30d": 3,
+        "reserved": 14,
+        "vacant": 23,
+        "unavailable": 6,
+        "rentable_total": 140
+      },
+      "occupancy": {
+        "numerator": 97,
+        "denominator": 140,
+        "rat
+…（截断）
+
+GET /api/v1/sites/7b38656b-5465-5fae-98a3-a8cf3a196046/space-status?at_date=2026-03-01&include_stations=true
+→ HTTP 200
+{
+  "site_id": "7b38656b-5465-5fae-98a3-a8cf3a196046",
+  "at_date": "2026-03-01",
+  "computed_at": "2026-12-05T18:30:02.999046Z",
+  "duration_ms": 26.2,
+  "counts": {
+    "total_stations": 3000,
+    "leased": 2197,
+    "leased_covering": 2027,
+    "leased_upcoming": 170,
+    "expiring_30d": 164,
+    "reserved": 280,
+    "vacant": 415,
+    "unavailable": 108,
+    "rentable_total": 2892
+  },
+  "occupancy": {
+    "numerator": 2027,
+    "denominator": 2892,
+    "rate_pct": 70.1
+  },
+  "contracted": {
+    "numerator": 2197,
+    "denominator": 2892,
+    "rate_pct": 76.0
+  },
+  "unit_counts": {
+    "total_units": 500,
+    "whole_unit_total": 450,
+    "workstation_area_units": 50,
+    "leased": 319,
+    "expiring_30d": 22,
+    "upcoming": 24,
+    "reserved": 49,
+    "vacant": 35,
+    "unavailable": 47
+  },
+  "station_groups": [
+    {
+      "floor": "F1",
+      "product_type": "flex",
+      "counts": {
+        "total_stations": 34,
+        "leased": 28,
+        "leased_covering": 25,
+        "leased_upcoming": 3,
+        "expiring_30d": 2,
+        "reserved": 4,
+        "vacant": 0,
+        "unavailable": 2,
+        "rentable_total": 32
+      },
+      "occupancy": {
+        "numerator": 25,
+        "denominator": 32,
+        "rate_pct": 78.1
+      },
+      "contracted": {
+        "numerator": 28,
+        "denominator": 32,
+        "rate_pct": 87.5
+      }
+    },
+    {
+      "floor": "F1",
+      "product_type": "premium",
+      "counts": {
+        "total_stations": 18,
+        "leased": 11,
+        "leased_covering": 9,
+        "leased_upcoming": 2,
+        "expiring_30d": 2,
+        "reserved": 3,
+        "vacant": 0,
+        "unavailable": 4,
+        "rentable_total": 14
+      },
+      "occupancy": {
+        "numerator": 9,
+        "denominator": 14,
+        "rate_pct": 64.3
+      },
+      "contracted": {
+        "numerator": 11,
+        "denominator": 14,
+        "rate_pct": 78.6
+      }
+    },
+    {
+      "floor": "F1",
+      "product_type": "standard",
+      "counts": {
+        "total_stations": 193,
+        "leased": 153,
+        "leased_covering": 144,
+        "leased_upcoming": 9,
+        "expiring_30d": 20,
+        "reserved": 15,
+        "vacant": 23,
+        "unavailable": 2,
+        "rentable_total": 191
+      },
+      "occupancy": {
+        "numerator": 144,
+        "denominator": 191,
+        "rate_pct": 75.4
+      },
+      "contracted": {
+        "numerator": 153,
+        "denominator": 191,
+        "rate_pct": 80.1
+      }
+    },
+    {
+      "floor": "F10",
+      "product_type": "flex",
+      "counts": {
+        "total_stations": 22,
+        "leased": 17,
+        "leased_covering": 17,
+        "leased_upcoming": 0,
+        "expiring_30d": 2,
+        "reserved": 2,
+        "vacant": 0,
+        "unavailable": 3,
+        "rentable_total": 19
+      },
+      "occupancy": {
+        "numerator": 17,
+        "denominator": 19,
+        "rate_pct": 89.5
+      },
+      "contracted": {
+        "numerator": 17,
+        "denominator": 19,
+        "rate_pct": 89.5
+      }
+    },
+    {
+      "floor": "F10",
+      "product_type": "premium",
+      "counts": {
+        "total_stations": 139,
+        "leased": 97,
+        "leased_covering": 89,
+        "leased_upcoming": 8,
+        "expiring_30d": 6,
+        "reserved": 21,
+        "vacant": 21,
+        "unavailable": 0,
+        "rentable_total": 139
+      },
+      "occupancy": {
+        "numerator": 89,
+        "denominator": 139,
+        "rate_pct": 64.0
+      },
+      "contracted": {
+        "numerator": 97,
+        "denominator": 139,
+        "rate_pct": 69.8
+      }
+    },
+    {
+      "floor": "F10",
+      "product_type": "standard",
+      "counts": {
+        "total_stations": 146,
+        "leased": 103,
+        "leased_covering": 97,
+        "leased_upcoming": 6,
+        "expiring_30d": 3,
+        "reserved": 14,
+        "vacant": 23,
+        "unavailable": 6,
+        "rentable_total": 140
+      },
+      "occupancy": {
+        "numerator": 97,
+        "denominator": 140,
+        "rate_
+…（截断）
+
+GET /api/v1/sites/7b38656b-5465-5fae-98a3-a8cf3a196046/space-status?at_date=2026-13-45
+→ HTTP 422
+{
+  "detail": [
+    {
+      "type": "date_from_datetime_parsing",
+      "loc": [
+        "query",
+        "at_date"
+      ],
+      "msg": "Input should be a valid date or datetime, month value is outside expected range of 1-12",
+      "input": "2026-13-45",
+      "ctx": {
+        "error": "month value is outside expected range of 1-12"
+      }
+    }
+  ]
+}
+
+GET /api/v1/sites/00000000-0000-0000-0000-000000000000/space-status
+→ HTTP 404
+{
+  "detail": "站点 00000000-0000-0000-0000-000000000000 无工位数据"
+}
+

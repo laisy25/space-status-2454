@@ -1,0 +1,14 @@
+[project]
+name = "space-status-2454"
+version = "1.0.0"
+description = "会员空间平台 · 房态计算服务（S3-SALES-044）"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+filterwarnings = ["error::DeprecationWarning:space_status.*"]
+
+[tool.setuptools]
+packages = ["space_status"]
